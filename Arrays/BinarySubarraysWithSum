@@ -1,0 +1,25 @@
+class Solution {
+    public int fun(int nums[],int k){
+        if(k<0)
+        return 0;
+
+        int i = 0;
+        int sum =0;
+        int c=0;
+        for(int j=0;j<nums.length;j++){
+            if(nums[j]==1)
+            sum++; 
+
+            while(sum>k){
+                if(nums[i]==1)
+                sum--;
+                i++;
+            }
+            c+=j-i+1;
+        }
+        return c;
+    }
+    public int numSubarraysWithSum(int[] nums, int goal) {
+        return fun(nums,goal)-fun(nums,goal-1);
+    }
+}
