@@ -1,0 +1,21 @@
+class Solution {
+    public int pivotIndex(int[] nums) {
+        int s1 = 0;
+        int a1[] = new int[nums.length];
+        for(int i=0;i<nums.length;i++){
+           s1+=nums[i];
+           a1[i] = s1;
+        }
+        int s2 = 0;
+        int a2[] = new int[nums.length];
+        for(int i=nums.length-1;i>=0;i--){
+            s2+=nums[i];
+            a2[i] = s2;
+        }
+        for(int j=0;j<nums.length;j++){
+            if(a1[j]==a2[j])
+            return j;
+        }
+        return -1;
+    }
+}
